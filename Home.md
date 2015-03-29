@@ -26,5 +26,5 @@ Instead of writing memory profiling events to a file, it is possible to use the 
 send them through a TCP/IP connection.  The matp server must be started before the program being profiled.
 It can run on the same host or another one.  The **MAT_SERVER** environment variable is setup as follows:
 
-> export MAT_SERVER=tcp://<host>:<port>
+> export MAT_SERVER=tcp://**host**:**port**
 
