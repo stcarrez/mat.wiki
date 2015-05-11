@@ -16,8 +16,7 @@ _mat_ is a memory analysis tool intended to help understand what areas of a prog
 use the most memory.  The tool works with a small shared library
 _libmat.so_ that must be loaded by the program for the analysis. The shared library catches a number of
 memory allocation operations such as
-.BR malloc ,
-*realloc* and
+*malloc*, *realloc* and
 *free* and informs
 _mat_ about the memory allocation.  It then writes or sends probe events which contain
 enough information for
@@ -25,8 +24,7 @@ _mat_ to tell what, when, where and by whom the memory allocation was done.
 
 The memory analysis can be done when the program has finished or while the program is still running
 or debugged through
-.BR gdb (1).
-In the first case, the
+*gdb*(1). In the first case, the
 _libmat.so_ library will have to write the information to a file that is later read by
 _mat_ for analysis.  In the second case, the
 _libmat.so_ library will send the information to the
@@ -90,16 +88,11 @@ export MAT_SERVER=tcp://192.168.0.12:4096
 Several commands provided by
 _mat_ allow to specify a filter to select the events to take into account.
 First the event type is filtered easily by using one of the event types
-.BR malloc ,
-.BR realloc ,
-or
-.BR free .
-The memory allocation can further be filtered by the size or the address.
+*malloc*, *realloc*, or
+*free*. The memory allocation can further be filtered by the size or the address.
 .P
 You can use logical operators such as
-.BR and ,
-.BR or ,
-and
+*and*, *or*, and
 *not* to create complex selection.
 
 ### Filtering on the event type
@@ -191,8 +184,7 @@ Report events whose size is in the range range [\fIlow\fP .. \fIhigh\fP].
 ### Filtering on the time
 Each event recorded by
 _libmat.so_ is associated with a timestamp that was obtained with
-.IR gettimeofday (2).
-_mat_ will use relative time from the program start so that you know when some event occured in time,
+_gettimeofday_(2). _mat_ will use relative time from the program start so that you know when some event occured in time,
 relative to the start.  The relative time is always printed and defined in seconds with fractional
 digits (such as \fI3.14\fP).
 
@@ -217,21 +209,18 @@ by direct \fIsymbol\fP
 Report only events whose stack frame contains calls to the given symbol.  When the
 *direct* keyword is added, only the stack frame at level 1 is looked, which means
 that the function must directly call one of the
-.IR malloc ,
-_realloc_ or
+_malloc_, _realloc_ or
 _free_ operations.  The
 *by* filter uses the symbol table and debugging information so that it is necessary
 to build your program with
-.IR -g .
-
+_-g_. 
 in \fIname\fP
 
 in direct \fIname\fP
 The
 *in* filter is similar to the
 *by* filter but it uses the name of a memory region detected by
-.IR mat .
-The name of the memory region is either the program name or the name of a shared library.
+_mat_. The name of the memory region is either the program name or the name of a shared library.
 Such filter is useful if you want to exclude or take into account all the memory allocation
 made by a shared library.
 
@@ -253,10 +242,7 @@ The
 *-l* option prints a more detailed description of events.
 For each event, it indicates
 the event nnumber, the relative time, the event type (
-.IR malloc ,
-.IR realloc ,
-.IR free ),
-the event size and event related addresses.  The event stack frame is not printed.
+_malloc_, _realloc_, _free_), the event size and event related addresses.  The event stack frame is not printed.
 This command is useful to identify the interesting events that have been collected.
 Having the event number, the
 _event_ command is then used to get more information.
@@ -266,8 +252,7 @@ The
 *sizes* command analyzes the events identified by the filter and reports the different sizes grouped by
 event type (
 _malloc_ or
-.IR realloc ).
-For each allocation size, it indicates the number of allocation made, the size of the allocation
+_realloc_). For each allocation size, it indicates the number of allocation made, the size of the allocation
 and the first and last event number.  This commands helps in looking at the allocations sizes
 that are the most used by the program.  The event number range reported can be used to further
 print the detailed event information with the
@@ -280,8 +265,7 @@ The
 maps
 The
 *maps* command prints the memory regions that were identified by
-.IR libmat.so .
-This command is useful to know the shared libraries that have been loaded by the program.
+_libmat.so_. This command is useful to know the shared libraries that have been loaded by the program.
 For each region, it indicates the address ranges, the access mode of the region (
 _rwx_ flags), and the path of the shared library.  The memory regions are used internally by
 _mat_ to load the symbols from the shared libraries and resolv their symbol names.
