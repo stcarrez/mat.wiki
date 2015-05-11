@@ -121,80 +121,80 @@ Several
 _mat_ commands report the event ID or a range of event IDs so that you can
 easily create filters on them.
 
-event < \fInumber\fP
+event < _number_
 
-event <= \fInumber\fP
+event <= _number_
 Report events whose ID is less than the given number.
 
-event > \fInumber\fP
+event > _number_
 
-event >= \fInumber\fP
+event >= _number_
 Report events whose ID is greater than the given number.
 
-event = \fInumber\fP
+event = _number_
 Report events whose ID is equal to the given number.
 
-\fIlow\fP .. \fIhigh\fP
+_low_ .. _high_
 
-event = \fIlow\fP .. \fIhigh\fP
-Report events whose ID is in the range range [\fIlow\fP .. \fIhigh\fP].
+event = _low_ .. _high_
+Report events whose ID is in the range range [_low_ .. _high_].
 
 ### Filtering on the address
 
-has \fIaddress\fP
+has _address_
 Report events whose associated memory slot contains the given address.  This filter is useful
 if you want to know the events that allocated or freed some memory address.  The address may
 be within the memory slot (it does not need to be the exact malloc or free address).
 
-addr < \fIaddress\fP
+addr < _address_
 
-addr <= \fIaddress\fP
+addr <= _address_
 Report events whose allocation address is less than the given address.  The address being
 checked is the address returned by
 _malloc_ or
 _realloc_ or the address given to the
 _free_ function.
 
-addr > \fIaddress\fP
+addr > _address_
 
-addr >= \fIaddress\fP
+addr >= _address_
 Report events whose allocation address is greater than the given address.
 
-addr = \fIaddress\fP
+addr = _address_
 Report events whose address is equal to the given address.
 
 ### Filtering on the size
 
-size < \fInumber\fP
+size < _number_
 
-size <= \fInumber\fP
+size <= _number_
 Report events whose size is less than the given number.
 
-size > \fInumber\fP
+size > _number_
 
-size >= \fInumber\fP
+size >= _number_
 Report events whose size is greater than the given number.
 
-size = \fInumber\fP
+size = _number_
 Report events whose size is equal to the given number.
 
-size = \fIlow\fP .. \fIhigh\fP
-Report events whose size is in the range range [\fIlow\fP .. \fIhigh\fP].
+size = _low_ .. _high_
+Report events whose size is in the range range [_low_ .. _high_].
 
 ### Filtering on the time
 Each event recorded by
 _libmat.so_ is associated with a timestamp that was obtained with
 _gettimeofday_(2). _mat_ will use relative time from the program start so that you know when some event occured in time,
 relative to the start.  The relative time is always printed and defined in seconds with fractional
-digits (such as \fI3.14\fP).
+digits (such as _3.14_).
 
-after \fItime\fP
+after _time_
 Report only events that occured after the relative time.
 
-before \fItime\fP
+before _time_
 Report only events that occured before the relative time.
 
-from \fItime\fP to \fItime\fP
+from _time_ to _time_
 Report only events that occured within the given time range.
 
 ### Filtering on the stack frame
@@ -203,9 +203,9 @@ _mat_ knows the stack frame and thread that triggered the event.
 You can filter events by looking at the stack frame and keep only the events
 in the function or area of code you are interested in.
 
-by \fIsymbol\fP
+by _symbol_
 
-by direct \fIsymbol\fP
+by direct _symbol_
 Report only events whose stack frame contains calls to the given symbol.  When the
 *direct* keyword is added, only the stack frame at level 1 is looked, which means
 that the function must directly call one of the
@@ -214,9 +214,9 @@ _free_ operations.  The
 *by* filter uses the symbol table and debugging information so that it is necessary
 to build your program with
 _-g_. 
-in \fIname\fP
+in _name_
 
-in direct \fIname\fP
+in direct _name_
 The
 *in* filter is similar to the
 *by* filter but it uses the name of a memory region detected by
@@ -229,11 +229,11 @@ made by a shared library.
 The interactive mode of
 _mat_ provides the following commands:
 
-event \fIid\fP
+event _id_
 The
 *event* command prints the full description of an event with the complete stack frame.
 
-events \fI[-c] [-l]\fP \fI[filter]\fP
+events _[-c] [-l]_ _[filter]_
 The
 *events* command lists the events which are matched by the filter.
 The
@@ -247,7 +247,7 @@ This command is useful to identify the interesting events that have been collect
 Having the event number, the
 _event_ command is then used to get more information.
 
-sizes \fI[-c] [-l]\fP \fI[filter]\fP
+sizes _[-c] [-l]_ _[filter]_
 The
 *sizes* command analyzes the events identified by the filter and reports the different sizes grouped by
 event type (
@@ -258,7 +258,7 @@ that are the most used by the program.  The event number range reported can be u
 print the detailed event information with the
 _event_ command.
 
-frames level \fI[-c] [-l]\fP \fI[filter]\fP
+frames level _[-c] [-l]_ _[filter]_
 The
 *frames* command reports the functions that have made a memory allocation directly or indirectly.
 
@@ -270,7 +270,7 @@ For each region, it indicates the address ranges, the access mode of the region 
 _rwx_ flags), and the path of the shared library.  The memory regions are used internally by
 _mat_ to load the symbols from the shared libraries and resolv their symbol names.
 
-slots \fI[-c] [-l]\fP \fI[filter]\fP
+slots _[-c] [-l]_ _[filter]_
 The
 *slots* command reports the memory slots that are allocated and that match the filter expression.
 
