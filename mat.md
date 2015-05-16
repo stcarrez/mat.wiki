@@ -1,4 +1,3 @@
-\"
 
 ## NAME
 
@@ -56,9 +55,7 @@ The following options are recognized by _mat_:
 
 *-b [ip:]port* 
 Define the TCP/IP port and local address to bind.  By default the
-.I
-mat
-server binds to any address and uses the TCP/IP port 4606.
+_mat_ server binds to any address and uses the TCP/IP port 4606.
 
 *-ns* 
 Disable the automatic symbols loading.
@@ -298,7 +295,6 @@ help
 The
 *help* command reports a help description with available commands.
 
-info
 The
 *info* command gives a short summary description about the program and the events that were collected.
 This includes the number of events, the number of
@@ -368,7 +364,6 @@ _libmat.so_ will still report all the memory allocations.
 
 The example below illustrates some commands.
 ```
-.nf
 $ mat cli-1233.mat
 matp>timeline 20
 Start     End time  Duration  Event range         # malloc  # realloc # free    Memory
@@ -391,7 +386,6 @@ Id Frame Address         Function
  5 0x00428ED8            event_process_active (event.c:1667)
  6 0x004284D4            event_process_active_single_queue (event.c:1575)
  7 0x00420C04            bufferevent_trigger_nolock_ (bufferevent-internal.h:366)
-.fi
 ```
 
 ## SEE ALSO
