@@ -5,7 +5,7 @@ mat - Memory Analysis Tool
 
 ## SYNOPSIS
 
-*mat* [ -i ] [-s path] [ -b
+*mat* [ -i ] [-d path] [-s] [ -b
 _ip[:port]_ ] [ -ns ] [
 _mat-event-file_ ]
 
@@ -51,7 +51,9 @@ The following options are recognized by _mat_:
 
 *-i* Enable the interactive mode.
 
-*-s [path]* Define one or several search paths to load symbols for the shared libraries.
+*-d [path]* Define one or several search paths to load symbols for the shared libraries.
+
+*-s* Start the TCP/IP server to receive the events.
 
 *-b [ip:]port* 
 Define the TCP/IP port and local address to bind.  By default the
