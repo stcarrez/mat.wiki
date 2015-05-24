@@ -20,11 +20,11 @@ SHA1     d433e8898c87e487541901168a8814bce97585c5
 ### Ubuntu 14.04 32-bit Binaries
 
 [mat_1.0.0_i386.deb](http://download.vacs.fr/mat/mat_1.0.0_i386.deb)
-   (698K)   _May 24, 2015_
+   (699K)   _May 24, 2015_
 
-SHA1     fb3864550f971171a964584093fd61aa5504ad2b
+SHA1     946a2ebd5c9ca575a5bd01d3b841ea666a7e1c32
 
 [libmat_1.0.0_i386.deb](http://download.vacs.fr/mat/libmat_1.0.0_i386.deb)
    (13K)   _May 24, 2015_
 
-SHA1     bdde032a5dcf9de8e5eb20619a55fe419cd13966
+SHA1     1b9fa6e777999895b1e45596c22ad09f43cf2209
