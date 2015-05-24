@@ -1,5 +1,7 @@
 # Memory Analysis Tool
 
+MAT is a memory analysis tool that monitors calls to [malloc](http://man7.org/linux/manpages/man3/malloc.3.html), [realloc](http://man7.org/linux/man-pages/man3/realloc.3.html) and [free](http://man7.org/linux/man-pages/man3/free.3.html) calls.  It works with a small shared library `libmat.so` that is loaded into the program with the `LD_PRELOAD` dynamic linker feature.
+
 ## Memory Profiling
 To profile the program memory, there are two environment variables that must be configured.
 The first one **LD_PRELOAD** is used by the dynamic linker to load the libgpmat.so shared library.
