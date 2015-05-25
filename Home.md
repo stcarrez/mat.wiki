@@ -11,10 +11,10 @@ the [readline](http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) editing 
 The first method to instrument your application is by running your program and collecting the information into a file.
 Later, when the program is finished, use the @@mat@@ tool to analyze the results.
 
-((/images/Ada/mat-analyse.png|mat-analyse.png|C|mat-analyse.png))
+[[images/mat-analyse.png]]
 
 To instrument a program and save the results into a file, you can use the
-[matl|https://github.com/stcarrez/mat/wiki/matl] launcher as follows:
+[matl](https://github.com/stcarrez/mat/wiki/matl) launcher as follows:
 
 ```
 matl -o name command
@@ -34,7 +34,7 @@ For this, you will use the TCP/IP socket mode provided by `libmat.so` and `mat`.
 You must first start the `mat` tool so that the TCP/IP server provided by `mat`
 is started before the program connects to it through the `libmat.so` shared library.
 
-((/images/Ada/mat-analyse-tcp.png|mat-analyse-tcp.png|C|mat-analyse-tcp.png))
+[[images/mat-analyse-tcp.png]]
 
 To use this mode, start `mat` in a first terminal console with either the `-s` or the `-b` option to start the TCP/IP server and wait for a program to connect. For example:
 ```
