@@ -1,32 +1,53 @@
 # Memory Analysis Tool
 
-## Memory Profiling
-To profile the program memory, there are two environment variables that must be configured.
-The first one **LD_PRELOAD** is used by the dynamic linker to load the libgpmat.so shared library.
-The environment variable must be setup with the path of the libgmpat.so shared library.
-For example:
+MAT is a memory analysis tool that monitors calls to [malloc](http://man7.org/linux/manpages/man3/malloc.3.html), [realloc](http://man7.org/linux/man-pages/man3/realloc.3.html) and [free](http://man7.org/linux/man-pages/man3/free.3.html) calls.  It works with a small shared library `libmat.so` that is loaded into the program with the `LD_PRELOAD` dynamic linker feature.
 
-> export LD_PRELOAD=/lib/libgpmat.so
+[mat](https://github.com/stcarrez/mat/wiki/mat) will assign a unique number to each event that is collected. The tool will reconcile the events to find those that are related based on the allocation address so that it becomes possible to find forward and backward who allocates or releases the memory.
+When started, the tool provides a set of interactive commands that you can enter with
+the [readline](http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) editing capabilities.
 
-The second environment variable to setup is **MAT_SERVER** which is used by the libgmpat.so shared
-library to either write the memory profiling events to a file or send them to the matp server.
-To write the profiling events to a file, use the following form for the environment variable:
+## Instrumenting your application: the file event mode
 
-> export MAT_SERVER=file://**prog-name**
+The first method to instrument your application is by running your program and collecting the information into a file.
+Later, when the program is finished, use the @@mat@@ tool to analyze the results.
 
-Each time the program is executed, a separate file will be created and will contain the memory profiling
-events of the program.  The file will use the form:
+[[images/mat-analyse.png]]
 
-> **prog-name**-_pid_.mat
+To instrument a program and save the results into a file, you can use the
+[matl](https://github.com/stcarrez/mat/wiki/matl) launcher as follows:
 
-where _pid_ is the process id, hence making the profiling files uniques.
-Memory profiling files may be really huge depending on the program being profiled (> 400 Mb).
+```
+matl -o name command
+```
+where `command` is the command to instrument and `name` is the prefix file name. The generated file
+will have the process ID in its name with the `.mat` extension.
 
-Instead of writing memory profiling events to a file, it is possible to use the matp server and
-send them through a TCP/IP connection.  The matp server must be started before the program being profiled.
-It can run on the same host or another one.  The **MAT_SERVER** environment variable is setup as follows:
+To start the analysis, you have to launch `mat` with the name of the generated file:
+```
+mat name-xxx.mat
+```
 
-> export MAT_SERVER=tcp://**host**:**port**
+## Instrumenting live application: the TCP/IP socket mode
 
-where **host** is the hostname or IP address of the host where the **matp** server is running
-and **port** is the TCP/IP port number.
+You can also instrument your application and do some analysis while your program is running.
+For this, you will use the TCP/IP socket mode provided by `libmat.so` and `mat`.
+You must first start the `mat` tool so that the TCP/IP server provided by `mat`
+is started before the program connects to it through the `libmat.so` shared library.
+
+[[images/mat-analyse-tcp.png]]
+
+To use this mode, start `mat` in a first terminal console with either the `-s` or the `-b` option to start the TCP/IP server and wait for a program to connect. For example:
+```
+mat -b 192.168.0.17:4096
+```
+
+Then, in a second terminal console start your program through the
+[matl](https://github.com/stcarrez/mat/wiki/matl) launcher as follows:
+```
+matl -s 192.168.0.17:4606 command
+```
+
+Here you will give the IP address (you may use `localhost` or any IP) and the TCP/IP port (the default port used
+being the port `4606`).  The [mat](https://github.com/stcarrez/mat/wiki/mat) server may run
+on a different host with a different architecture.
+
